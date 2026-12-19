@@ -19,7 +19,7 @@
 
 ## التشغيل
 
-حمّل `Battery Alert.exe` من [صفحة التحميل](https://github.com/ahmedsalah-analyst/battery-alert/releases/latest):
+حمّل `Battery-Alert.exe` من [صفحة التحميل](https://github.com/ahmedsalah-analyst/battery-alert/releases/latest):
 ملف واحد، مش محتاج تثبيت.
 
 </div>
