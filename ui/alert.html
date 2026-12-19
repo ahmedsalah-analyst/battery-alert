@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>Battery Alert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="alert-body">
+  <div class="alert-window" id="alertBox">
+    <div class="alert-icon">
+      <svg class="icon" id="alertIcon"><use href="icons.svg#i-bell"></use></svg>
+    </div>
+    <div class="alert-text">
+      <span class="alert-title" id="alertTitle"></span>
+      <span class="alert-msg"   id="alertMsg"></span>
+    </div>
+    <button class="alert-close" id="alertClose" title="Close">
+      <svg class="icon"><use href="icons.svg#i-xmark"></use></svg>
+    </button>
+  </div>
+
+  <script>
+    window.addEventListener('pywebviewready', async () => {
+      const p = await window.pywebview.api.get_payload();
+
+      document.documentElement.setAttribute('data-theme', p.theme);
+      document.documentElement.dir = p.dir;
+      document.body.dir = p.dir;
+
+      document.getElementById('alertTitle').textContent = p.title;
+      document.getElementById('alertMsg').textContent   = p.msg;
+
+      const box = document.getElementById('alertBox');
+      box.classList.add(p.kind === 'warn' ? 'warn' : 'info');
+      document.getElementById('alertIcon').firstElementChild.setAttribute(
+        'href', 'icons.svg#' + (p.kind === 'warn' ? 'i-battery-quarter' : 'i-plug')
+      );
+
+      // No auto-close: the alert stays until the charger answers it (Python
+      // dismisses it) or the user clicks X.
+      document.getElementById('alertClose').addEventListener(
+        'click', () => window.pywebview.api.close_alert()
+      );
+    });
+  </script>
+</body>
+</html>

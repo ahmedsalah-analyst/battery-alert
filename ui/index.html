@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battery Alert</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desktop-app">
+
+    <!-- Title Bar -->
+    <div class="title-bar">
+      <div class="app-info pywebview-drag-region">
+        <svg class="icon"><use href="icons.svg#i-battery-three-quarters"></use></svg>
+        <span data-i18n="title">Battery Alert</span>
+      </div>
+      <div class="window-controls">
+        <button class="btn-lang" id="langBtn" title="Language">عربي</button>
+        <button class="win-btn" id="minBtn" title="Minimize">
+          <svg class="icon"><use href="icons.svg#i-minus"></use></svg>
+        </button>
+        <button class="win-btn close" id="closeBtn" title="Close">
+          <svg class="icon"><use href="icons.svg#i-xmark"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ MAIN VIEW ============ -->
+    <div class="app-body" id="mainView">
+
+      <!-- Battery Display Card -->
+      <div class="battery-card">
+        <div class="battery-level">
+          <svg class="icon icon-lg" id="batteryIcon"><use href="icons.svg#i-battery-three-quarters"></use></svg>
+          <span id="batteryLevel">--</span>
+        </div>
+
+        <div class="gauge">
+          <div class="gauge-fill" id="gaugeFill"></div>
+          <div class="gauge-mark low"  id="markLow"></div>
+          <div class="gauge-mark high" id="markHigh"></div>
+        </div>
+
+        <div class="status-details">
+          <span id="plugStatus">
+            <svg class="icon"><use href="icons.svg#i-plug-circle-xmark" id="plugIcon"></use></svg>
+            <span id="plugText">—</span>
+          </span>
+          <span>
+            <svg class="icon"><use href="icons.svg#i-clock"></use></svg>
+            <span id="timeLeft">—</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="settings-list">
+
+        <label class="toggle-control">
+          <input type="checkbox" id="batterySaver">
+          <span class="checkbox-custom"></span>
+          <span class="label-text" data-i18n="saver_label">Enable Windows Battery Saver</span>
+        </label>
+
+        <label class="toggle-control">
+          <input type="checkbox" id="alertSound">
+          <span class="checkbox-custom"></span>
+          <span class="label-text" data-i18n="sound_label">Alert Sound</span>
+        </label>
+
+        <label class="toggle-control">
+          <input type="checkbox" id="startupToggle">
+          <span class="checkbox-custom"></span>
+          <span class="label-text" data-i18n="startup_label">Start with Windows</span>
+        </label>
+
+        <div class="field-grid">
+          <div class="field-row">
+            <label for="lowBattery" data-i18n="low_label">Low Battery %</label>
+            <input type="number" id="lowBattery" value="20" min="0" max="100">
+          </div>
+          <div class="field-row">
+            <label for="highBattery" data-i18n="high_label">High Battery %</label>
+            <input type="number" id="highBattery" value="80" min="0" max="100">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label for="checkInterval" data-i18n="interval_label">Check Interval</label>
+          <select id="checkInterval"></select>
+        </div>
+
+      </div>
+
+      <!-- Actions -->
+      <div class="action-grid">
+        <button class="btn btn-secondary" id="themeBtn">
+          <svg class="icon" id="themeIcon"><use href="icons.svg#i-sun"></use></svg>
+          <span id="themeText" data-i18n="theme_to_light">Light</span>
+        </button>
+        <button class="btn btn-secondary" id="historyBtn">
+          <svg class="icon"><use href="icons.svg#i-chart-line"></use></svg>
+          <span data-i18n="history_btn">History</span>
+        </button>
+      </div>
+
+      <button class="btn btn-primary" id="saveBtn">
+        <svg class="icon"><use href="icons.svg#i-floppy-disk"></use></svg>
+        <span data-i18n="save_btn">Save</span>
+      </button>
+
+      <div class="inline-msg" id="inlineMsg"></div>
+    </div>
+
+    <!-- ============ HISTORY VIEW ============ -->
+    <div class="app-body history-view" id="historyView" hidden>
+      <div class="view-head">
+        <button class="win-btn" id="backBtn" title="Back">
+          <svg class="icon"><use href="icons.svg#i-arrow-left"></use></svg>
+        </button>
+        <span data-i18n="history_title">Battery Usage History</span>
+      </div>
+      <div class="chart-wrap" id="chartWrap"></div>
+      <div class="chart-legend" id="chartLegend"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
